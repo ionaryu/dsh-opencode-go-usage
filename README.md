@@ -1,53 +1,73 @@
 # @ionaryu/dsh-opencode-go-usage
 
-OpenCode GO 套餐用量（5 小时 / 每周 / 每月）显示在输入框工具行里，访问模式控件右侧。
+Shows how much of your OpenCode GO plan is used, as one small chip in the
+composer tool row of the DeepSeek Harness Web GUI — right of the access-mode
+control, on the same line as the model selector and the send button.
+
+```
+● used 5h 2% · 7d 6% · 30d 31%
+```
+
+## What it shows
+
+- **The dot** stays gray while everything is healthy, turns amber when a
+  window reaches 80% or the reading goes stale, and red at 95%.
+- **The percentages** are the share already used, in the three windows the
+  gateway reports: 5-hour rolling, weekly and monthly. Ink follows the same
+  thresholds, and stays in the row's normal text color below 80%.
+- **Hover** the chip for a native tooltip with each window's reset countdown.
+- **Click** it to read again immediately, bypassing the 30-second Host cache.
+  The chip fades while the read is in flight.
+- **It reads on its own** every 60 seconds, and again when the tab becomes
+  visible.
+- **With no reading to show** it collapses to a small `—` chip instead of
+  disappearing: gray when no key is configured, red when the gateway call
+  failed, with the reason and the age of the last reading in the tooltip.
+
+## Where the key comes from
+
+You do not paste a key. The Host half resolves the one this profile already
+uses, in this order:
+
+1. this plugin row's `apiKeyEnv`;
+2. the `apiKeyEnv` of your `opencode-go` model route in **Settings → Models**
+   (normally `OPENCODE_GO_API_KEY`);
+3. the credential references `OPENCODE_GO_API_KEY`, then `OPENCODE_API_KEY`,
+   including ambient environment variables;
+4. the `llm-pi-ai/opencode-go` login credential, if you signed in instead.
+
+The Host calls `GET https://opencode.ai/zen/go/v1/usage` from this machine. The
+browser only reads the same-origin route `/dsh-opencode-go-usage/usage`, which
+returns percentages and reset times — never the key.
+
+## Install
 
 ```bash
 dsh plugin --profile web add @ionaryu/dsh-opencode-go-usage
 ```
 
-安装后重启 dsh web（或刷新页面）。入口就在输入框那一行，不需要额外设置：密钥沿用
-`opencode-go` 模型路由已经配好的那把。
+Restart `dsh web` (or reload the page). There is nothing else to configure.
 
-## 显示什么
+## Configuration
 
-```
-● used 5h 1% · 7d 6% · 30d 31%
-```
+Every key is optional and lives in the plugin row's `config`:
 
-- 圆点：正常为灰色；任一窗口 ≥95% 为红色；≥80% 或读数变旧时为琥珀色。
-- 百分比：<80% 次要文字色，≥80% 琥珀，≥95% 红。
-- 悬停：原生提示里列出三个窗口各自的重置倒计时。
-- 点击：跳过 Host 端 30 秒缓存，立即重新读取；读取中整枚标签变淡。浏览器每 60 秒自动轮询，切回标签页时也会刷新。
-- 没有读数时显示一个 `—` 标签：未配置密钥为灰点，接口报错为红点，原因和上次读数的年龄都在提示里。
-
-## 密钥从哪来
-
-插件不要求你再填一遍 key，按下面的顺序取第一把可用的：
-
-1. 本行配置的 `apiKeyEnv`；
-2. `设置 → 模型` 里 `opencode-go` 路由的 `apiKeyEnv`（默认就是 `OPENCODE_GO_API_KEY`）；
-3. 凭据服务里的 `OPENCODE_GO_API_KEY`、`OPENCODE_API_KEY`（含环境变量回退）；
-4. `llm-pi-ai/opencode-go` 登录凭据记录。
-
-Host 端直接请求 `GET https://opencode.ai/zen/go/v1/usage`，浏览器只访问同源路由
-`/dsh-opencode-go-usage/usage`，返回体里只有百分比和重置时间，没有密钥。
-
-## 配置
-
-都在本插件行的 `config` 里，全部可省略：
-
-| 键 | 默认 | 说明 |
+| Key | Default | Meaning |
 |---|---|---|
-| `baseUrl` | `https://opencode.ai/zen/go` | 网关地址（不含 `/v1`） |
-| `apiKeyEnv` | 空 | 优先使用的凭据引用名 |
-| `cacheMs` | `30000` | Host 端读数缓存 |
-| `refreshMs` | `60000` | 浏览器轮询间隔（最小 15 秒） |
-| `timeoutMs` | `20000` | 上游请求超时 |
-| `staleMs` | `900000` | 刷新失败后仍展示上次读数的时长 |
+| `baseUrl` | `https://opencode.ai/zen/go` | Gateway address, without `/v1` |
+| `apiKeyEnv` | empty | Credential reference tried first |
+| `cacheMs` | `30000` | Host-side reading cache |
+| `refreshMs` | `60000` | Browser poll interval (minimum 15s) |
+| `timeoutMs` | `20000` | Upstream request timeout |
+| `staleMs` | `900000` | How long a failed refresh keeps serving the last reading |
 
-## 限制
+## Limitations
 
-- 只读百分比，不做费用归因、预算或历史账单。
-- 一次只覆盖一把 key；切换 key 后下一次读取即生效。
-- 官方网关不可达时，15 分钟内继续展示上次读数并标注为旧的。
+- Percentages only: no cost attribution, budgets or billing history.
+- One key at a time. Switching keys takes effect on the next read.
+- When the gateway is unreachable, the chip keeps showing the last reading for
+  up to 15 minutes and says how old it is.
+
+## License
+
+MIT
