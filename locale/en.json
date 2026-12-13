@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "OpenCode GO usage",
+    "description": "Shows how much of the OpenCode GO plan is used, as a compact chip in the composer tool row beside the access-mode control: 5-hour, weekly and monthly percentages, colored amber from 80% and red from 95%. Hover the chip for each window's reset countdown, and click it to read again now. The Host half resolves the key your opencode-go model route already uses and calls the official gateway from this machine, so the browser only ever reads a same-origin route that returns percentages, never the key. Turning the plugin off removes both the chip and its route."
+  }
+}

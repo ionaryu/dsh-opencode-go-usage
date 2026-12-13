@@ -1,0 +1,6 @@
+# One row owns both halves: the same-origin usage route on the Host, and the
+# chip the Client module registers in `conversation.input.left`.
+- insert:
+    - id: opencode-go-usage
+      name: '@ionaryu/dsh-opencode-go-usage'
+      config: {}

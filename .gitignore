@@ -1,0 +1,13 @@
+# The bundle has no runtime dependencies, so a node_modules is always local
+# noise from an install into a profile.
+node_modules/
+
+# Editor and OS noise.
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+
+# Local verification artifacts.
+*.log
+*.tgz
