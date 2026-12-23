@@ -1,6 +1,6 @@
 {
   "name": "@ionaryu/dsh-opencode-go-usage",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Shows OpenCode GO plan usage (5h / weekly / monthly) in the composer tool row",
   "license": "MIT",
   "author": "ionaryu",
@@ -43,7 +43,7 @@
   },
   "homepage": "https://github.com/ionaryu/dsh-opencode-go-usage#readme",
   "engines": {
-    "dsh": "^0.3.0-rc.1",
+    "dsh": "^0.3.0-rc.1 || ^0.4.0-alpha.1",
     "node": ">=20"
   },
   "dsh": {

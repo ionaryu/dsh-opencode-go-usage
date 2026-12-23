@@ -152,9 +152,9 @@ export function apply(ctx, config) {
     if (editor === undefined || typeof editor.configuration !== 'function') return undefined
     try {
       for (const row of editor.configuration()) {
-        const name = row?.entry?.name
+        const name = row?.entry?.options?.name
         if (typeof name !== 'string' || !MODEL_ROUTE_PACKAGES.includes(name)) continue
-        const rowConfig = row.entry?.config ?? row.override ?? {}
+        const rowConfig = row.entry?.options?.config ?? row.override ?? row.inherited ?? {}
         const providers = rowConfig?.providers
         const env = providers?.['opencode-go']?.apiKeyEnv ?? providers?.opencode?.apiKeyEnv
         if (typeof env === 'string' && env.trim() !== '') return env.trim()

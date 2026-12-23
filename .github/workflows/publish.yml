@@ -4,6 +4,9 @@ on:
   workflow_dispatch:
   release:
     types: [published]
+  push:
+    tags:
+      - 'v*'
 
 permissions:
   contents: read
@@ -14,12 +17,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # A release names a version; the tag and package.json must agree, or the
-      # Release page would describe one version while npm serves another.
-      - name: Check the release tag matches package.json
-        if: github.event_name == 'release'
+      # A release or tag names a version; the tag and package.json must agree,
+      # or the release would describe one version while npm serves another.
+      - name: Check the tag matches package.json
+        if: github.event_name == 'release' || github.event_name == 'push'
         env:
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || github.ref_name }}
         run: |
           version=$(node -p "require('./package.json').version")
           tag="${TAG#v}"
