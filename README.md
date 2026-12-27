@@ -48,7 +48,7 @@ dsh plugin --profile web add @ionaryu/dsh-opencode-go-usage
 
 Restart `dsh web` (or reload the page). There is nothing else to configure.
 
-Supports DSH 0.3.x from `0.3.0-rc.1` and DSH 0.4.x from `0.4.0-alpha.1`, verified through `0.4.0-alpha.2`.
+Supports DSH 0.3.x from `0.3.0-rc.1` and DSH 0.4.x from `0.4.0-alpha.1`, verified through `0.4.0-rc.1`.
 
 ## Configuration
 
